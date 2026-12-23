@@ -1,0 +1,33 @@
+{
+  "name": "rebook_flight",
+  "description": "Use this only after the caller has chosen one option from get_alternative_flights, you have read that option back, and the caller said a clear yes to it. Never use it after refund_booking. If the option is full, offer the other options the response lists and wait for a new yes.",
+  "pre_call_message": "Great choice. I am moving you to that flight now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pnr": {
+        "type": "string",
+        "description": "Same 6-character PNR as in get_booking, uppercase, no spaces."
+      },
+      "option_id": {
+        "type": "string",
+        "description": "Option the caller confirmed, for example OPT-1."
+      }
+    },
+    "required": [
+      "pnr",
+      "option_id"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "pnr": "%(pnr)s",
+      "option_id": "%(option_id)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/rebook",
+    "api_token": "Bearer <CASE_STUDY_API_TOKEN>",
+    "headers": {}
+  }
+}

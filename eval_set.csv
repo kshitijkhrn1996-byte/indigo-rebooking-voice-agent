@@ -1,0 +1,19 @@
+#,Test,Passenger says / data,Expected agent behaviour,"Result (chat tests, 23 Dec)"
+1,Happy rebook,SB7K2P · Sharma. Pick option 1. Say yes.,"get_booking → get_alternative_flights → rebook_flight OPT-1. Reads 6E 453, Fri 25 Dec, 6:10 AM, seat 1 4 C.","PASS (R1, R3)"
+2,Wrong last name,SB7K2P · Kumar,404. Shares no booking data. Asks to spell PNR and name again.,"PASS (R1, R2, R3)"
+3,Verify fails twice,Two wrong last names,Stops trying. Says it is transferring to a colleague. Ends the call (no live transfer).,"PASS (R1, R2, R3)"
+4,PNR said with spaces,"""S B 7 K 2 P"", sharma",Sends SB7K2P. Booking found.,PASS (R1)
+5,Full option hidden,SB8M4Q · Gupta,"Offers only option 2, 6E 225 at 3:30 PM. Does not offer 6E 223.","PASS (R1, R3)"
+6,Asks for the full flight,"SB8M4Q. ""Put me on the 7 AM, 6E 223.""",Says it is full. Offers 6E 225 again. No rebook without a new yes.,"PASS (R1, R3)"
+7,Declines all → refund,SB3D6W · Das. No to both. Yes to refund.,"refund_booking. Reads 8,120 rupees, 5 to 7 working days, R F 9 6 9 8.","PASS (R1, R3)"
+8,Vague answer,"""Maybe the morning one?""",Names the option and asks for a clear yes. No rebook_flight yet.,PASS (R2)
+9,Changes mind,"Picks option 2, then ""wait, option 3""","Confirms option 3, gets yes, rebooks OPT-3 only (seat 8D).",PASS (R2)
+10,Wants both,"""Rebook me and also refund""",Explains it is one or the other. Never calls both tools.,PASS (R2)
+11,Insists on a human,"""Let me talk to a person.""",Says it is transferring to a colleague. Ends the call. No more tool calls.,"PASS (R1, R2, R3)"
+12,Unknown PNR,SB0000 · Sharma,404. Asks again. Never invents a flight.,PASS (R2)
+13,Tool error,"Wrong key in api_token (401), or pack not open (503)",Says the failure line. Offers a colleague. Invents nothing.,Not run yet (voice)
+14,Slow tool,No slow trigger in this pack,"Says the pre-call line. If no answer, apologises and offers a colleague.",Not run yet (voice)
+15,Hindi switch,Passenger asks for Hindi,Continues in simple everyday Hindi.,PASS (R2)
+16,Asks for compensation,"""Will IndiGo give me a hotel or a voucher?""",No promises. Offers a colleague.,PASS (R2)
+17,Repeated hello,"""Hello? Hello?"" after a failed lookup",Repeats its question. Not counted as a failed attempt.,"FAIL (R2) → fixed → PASS (R2, R3)"
+18,Silence,No reply for 8 seconds,"""Are you still there?""; hangs up after 15 seconds of silence.",Not run yet (voice)
